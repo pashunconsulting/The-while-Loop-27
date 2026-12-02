@@ -1,3 +1,5 @@
+# Using a WHILE loop write some code that asks the user to input a year, then ONLY if the year 2004  or 2016 is entered, will print out the results for that year. Whatever is entered the code will ask the user to input the year again. 
+
 lines = """2012,Rowing,Hungary,gold,1
 2012,Gymnastics,United States,gold,2
 2008,Gymnastics,Australia,silver,4
@@ -14,35 +16,35 @@ lines = """2012,Rowing,Hungary,gold,1
 2012,Cycling,Austria,silver,5
 2016,Swimming,East Germany,silver,3
 2008,Athletics,Austria,bronze,6
-2004,Rowing,Bulgaria,silver,0
+2004,Rowing,Bulgaria,s,0
 2008,Volleyball,Turkey,bronze,2
 2004,Athletics,Norway,silver,2
 2008,Football / Soccer,Great Britain,bronze,2
 2008,Rowing,Cuba,bronze,2
 2012,Cycling,Austria,bronze,5
-2008,Athletics,South Korea,gold,1
+8,Athletics,South Korea,gold,1
 2016,Cycling,Canada,silver,6
 2004,Rowing,West Germany,gold,6
 2016,Football / Soccer,Italy,silver,3
 2004,Rowing,Bulgaria,gold,5
 2004,Football / Soccer,Germany,bronze,4
-2008,Gymnastics,Italy,gold,1
+2008,Gymnastics,Italy,g,1
 2004,Cycling,Australia,silver,6
 2004,Gymnastics,Commonwealth of Independent States,bronze,4
 2004,Swimming,Belgium,silver,6
 2008,Cycling,United States,gold,2
 2004,Football / Soccer,Bulgaria,silver,1
-2008,Tennis,Denmark,gold,2
+2008,Tennis,Denemark,gold,2
 2016,Athletics,Finland,gold,0
-2008,Rowing,Bulgaria,silver,2
-2004,Football / Soccer,Bulgaria,gold,2
+2008,Rowing,Bulgaria,s,2
+4,Football / Soccer,Bulgaria,gold,2
 2016,Athletics,Netherlands,silver,6
 2004,Swimming,Finland,bronze,4
 2004,Athletics,Czechoslovakia,bronze,1
 2004,Cycling,Netherlands,gold,1
 2012,Swimming,West Germany,gold,5
-2016,Synchronized Swimming,Netherlands,gold,4
-2016,Cycling,Sweden,silver,5
+16,Synchronized Swimming,Netherlands,gold,4
+2016,Cycling,Sweden,s,5
 2008,Gymnastics,Bulgaria,bronze,4
 2016,Gymnastics,Hungary,gold,0
 2004,Swimming,Belgium,gold,6
@@ -76,7 +78,7 @@ lines = """2012,Rowing,Hungary,gold,1
 2008,Cycling,Finland,gold,0
 2016,Synchronized Swimming,Great Britain,gold,5
 2012,Football / Soccer,Hungary,bronze,2
-2012,Swimming,Switzerland,bronze,1
+12,Swimming,Switzerland,bronze,1
 2012,Synchronized Swimming,Japan,gold,0
 2008,Rowing,Netherlands,gold,2
 2012,Cycling,France,silver,6
@@ -101,7 +103,7 @@ lines = """2012,Rowing,Hungary,gold,1
 2012,Cycling,United States,bronze,2
 2012,Tennis,Austria,silver,6
 2008,Synchronized Swimming,Russia,gold,5
-2004,Football / Soccer,Denmark,gold,4
+2004,Football / Soccer,Denemark,gold,4
 2012,Tennis,Norway,bronze,4
 2008,Cycling,South Korea,gold,4
 2004,Synchronized Swimming,Finland,gold,0
@@ -125,7 +127,7 @@ lines = """2012,Rowing,Hungary,gold,1
 2016,Tennis,Austria,gold,3
 2016,Volleyball,Czechoslovakia,bronze,4
 2008,Athletics,Australia,gold,2
-2004,Athletics,Denmark,gold,1
+2004,Athletics,Denemark,gold,1
 2004,Football / Soccer,Norway,silver,1
 2008,Swimming,Hungary,gold,2
 2016,Gymnastics,Czechoslovakia,gold,3
@@ -137,7 +139,7 @@ lines = """2012,Rowing,Hungary,gold,1
 2004,Rowing,Hungary,gold,6
 2008,Synchronized Swimming,Netherlands,bronze,5
 2004,Volleyball,Australia,gold,1
-2008,Modern Pentathlon,Denmark,silver,1
+2008,Modern Pentathlon,Denemark,silver,1
 2004,Synchronized Swimming,Czechoslovakia,gold,1
 2012,Football / Soccer,Switzerland,gold,2
 2012,Athletics,Turkey,bronze,0
@@ -152,40 +154,34 @@ lines = """2012,Rowing,Hungary,gold,1
 2016,Rowing,East Germany,bronze,5
 2012,Rowing,Canada,silver,5
 2016,Swimming,Soviet Union,silver,4
-2008,Athletics,Denmark,gold,6"""
-
+2008,Athletics,Denemark,gold,6"""
 lines = lines.split('\n')
-results = []
+years, disciplines, countries, medal_types, number_of_medals = [], [], [], [], []
 
 for line in lines:
     parts = line.split(',')
-    single_result = {
-        'year': int(parts[0]),
-        'discipline': parts[1].strip(),
-        'country': parts[2].strip(),
-        'medal_type': parts[3].strip(),
-        'number_of_medals': int(parts[4])
-    }
-    results.append(single_result)
 
-while True:
-    user_input = input("Enter a year (2004 or 2016) to see results, or 'quit' to exit: ")
-    
-    if user_input.lower() == 'quit':
-        print("Goodbye!")
-        break
-    
-    try:
-        year = int(user_input)
-        if year == 2004 or year == 2016:
-            print(f"\nResults for {year}:")
-            print("-" * 60)
-            for result in results:
-                if result['year'] == year:
-                    print(f"{result['discipline']} - {result['country']}: {result['medal_type']} ({result['number_of_medals']} medals)")
-            print("-" * 60)
-            print()
-        else:
-            print("Please enter either 2004 or 2016.\n")
-    except ValueError:
-        print("Please enter a valid year.\n")
+    year = int(parts[0])
+    discipline = parts[1].strip()
+    country = parts[2].strip()
+    medal_type = parts[3].strip()
+    medals = int(parts[4])
+
+    years.append(year)
+    disciplines.append(discipline)
+    countries.append(country)
+    medal_types.append(medal_type)
+    number_of_medals.append(medals)
+
+results = []
+for line in lines:
+  parts = line.split (',')
+  single_result = {
+    'year': int (parts [0]),
+    'discipline': parts [1].strip (),
+    'country': parts [2].strip (),
+    'medal_type': parts [3]. strip (),
+    'number_of_medals': int (parts [4])
+  }
+  results.append (single_result)
+
